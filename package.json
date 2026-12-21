@@ -1,0 +1,41 @@
+{
+  "name": "simple-project",
+  "version": "0.0.0",
+  "description": "Невелика бібліотека утиліт на TypeScript для лабораторної роботи з package.json, SemVer, dotenv і лінтерів",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "demo": "tsx src/demo.ts",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "typescript",
+    "semver",
+    "utils"
+  ],
+  "author": "Dmytro Suliha",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "commitlint": "^21.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
