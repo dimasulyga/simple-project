@@ -1,5 +1,4 @@
-import * as dotenv from 'dotenv';
-dotenv.config();
+import { config } from './config';
 
 export function add(a: number, b: number): number {
   return a + b;
@@ -16,7 +15,7 @@ export type NumberFormatOptions = {
 };
 
 export function formatNumber(value: number, options: NumberFormatOptions = {}): string {
-  const precision = options.precision ?? Number(process.env.APP_PRECISION ?? 2);
+  const precision = options.precision ?? config.APP_PRECISION;
   const prefix = options.prefix ?? '';
   const suffix = options.suffix ?? '';
   return prefix + value.toFixed(precision) + suffix;
@@ -40,3 +39,23 @@ export function groupBy<T, K extends keyof T>(items: T[], key: K): Record<string
   }
   return result;
 }
+
+export type LogLevel = 'silent' | 'info' | 'debug';
+
+export class Logger {
+  constructor(private level: LogLevel = 'info') {}
+
+  info(message: string): void {
+    if (this.level === 'info' || this.level === 'debug') {
+      console.log(`[INFO] ${message}`);
+    }
+  }
+
+  debug(message: string): void {
+    if (this.level === 'debug') {
+      console.log(`[DEBUG] ${message}`);
+    }
+  }
+}
+
+export { config };
