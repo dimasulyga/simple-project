@@ -21,3 +21,22 @@ export function formatNumber(value: number, options: NumberFormatOptions = {}): 
   const suffix = options.suffix ?? '';
   return prefix + value.toFixed(precision) + suffix;
 }
+
+export interface User {
+  id: number;
+  name: string;
+  role: 'admin' | 'user';
+  city: string;
+}
+
+export function groupBy<T, K extends keyof T>(items: T[], key: K): Record<string, T[]> {
+  const result: Record<string, T[]> = {};
+  for (const item of items) {
+    const groupKey = String(item[key]);
+    if (!result[groupKey]) {
+      result[groupKey] = [];
+    }
+    result[groupKey].push(item);
+  }
+  return result;
+}

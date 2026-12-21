@@ -1,9 +1,15 @@
-import { add, capitalize, formatNumber } from './index';
+import { add, capitalize, formatNumber, groupBy, User } from './index';
 
 console.log('add(2, 3) =', add(2, 3));
 console.log('capitalize("hello") =', capitalize('hello'));
-
 console.log(formatNumber(3.14159));
-console.log(formatNumber(3.14159, { precision: 3 }));
-console.log(formatNumber(1250.5, { precision: 1, suffix: ' грн' }));
-console.log(formatNumber(42, { prefix: '$', precision: 0 }));
+
+const users: User[] = [
+  { id: 1, name: 'Олена', role: 'admin', city: 'Одеса' },
+  { id: 2, name: 'Андрій', role: 'user', city: 'Київ' },
+  { id: 3, name: 'Ірина', role: 'user', city: 'Одеса' },
+  { id: 4, name: 'Максим', role: 'user', city: 'Львів' },
+];
+
+console.log('За ролями:', groupBy(users, 'role'));
+console.log('За містом:', groupBy(users, 'city'));
