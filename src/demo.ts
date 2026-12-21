@@ -3,7 +3,8 @@ import { add, capitalize, config, formatNumber, groupBy, Logger, User } from './
 const logger = new Logger(config.LOG_LEVEL);
 logger.debug('Конфігурація: ' + JSON.stringify(config));
 
-logger.info('add(2, 3) = ' + add(2, 3));
+logger.info('add([2, 3, 4]) = ' + add([2, 3, 4]));
+logger.info('add([]) = ' + add([]));
 logger.info('capitalize("hello") = ' + capitalize('hello'));
 logger.info('formatNumber(3.14159) = ' + formatNumber(3.14159));
 

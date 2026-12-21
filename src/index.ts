@@ -1,7 +1,11 @@
 import { config } from './config';
 
-export function add(a: number, b: number): number {
-  return a + b;
+export function add(values: number[]): number {
+  let sum = 0;
+  for (const v of values) {
+    sum += v;
+  }
+  return sum;
 }
 
 export function capitalize(s: string): string {
