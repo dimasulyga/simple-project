@@ -43,7 +43,11 @@ export function groupBy<T, K extends keyof T>(items: T[], key: K): Record<string
 export type LogLevel = 'silent' | 'info' | 'debug';
 
 export class Logger {
-  constructor(private level: LogLevel = 'info') {}
+  private level: LogLevel;
+
+  constructor(level: LogLevel = 'info') {
+    this.level = level;
+  }
 
   info(message: string): void {
     if (this.level === 'info' || this.level === 'debug') {

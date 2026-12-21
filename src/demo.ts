@@ -13,3 +13,8 @@ const users: User[] = [
   { id: 3, name: 'Ірина', role: 'user', city: 'Одеса' },
 ];
 logger.debug('Групи за ролями: ' + JSON.stringify(groupBy(users, 'role')));
+
+function printAll<T>(items: T[]) {
+  items.forEach((item) => logger.info(String(item)));
+}
+printAll(['a', 'b']);
