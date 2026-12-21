@@ -1,6 +1,6 @@
 {
   "name": "simple-project",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Невелика бібліотека утиліт на TypeScript для лабораторної роботи з package.json, SemVer, dotenv і лінтерів",
   "main": "index.js",
   "scripts": {
